@@ -52,10 +52,10 @@ public class HttpServer {
         }
         
         KeyStore _keyStore = keyStore; // Java moment
-        
+
         // Create Javalin instance
         javalin = Javalin.create(config -> {
-            config.jetty.server(() -> createJettyServer(80, 443, _keyStore));
+            config.jetty.server(() -> createJettyServer(entralinked.getConfiguration().port(), entralinked.getConfiguration().sslPort(), _keyStore));
         });
         
         // Create exception handler
@@ -155,7 +155,7 @@ public class HttpServer {
              sslContextFactory.setKeyStorePassword(keyStorePassword);
              sslContextFactory.setSslSessionCacheSize(0);
              sslContextFactory.setSslSessionTimeout(0);
-             
+
              HttpConfiguration httpsConfiguration = new HttpConfiguration();
              httpsConfiguration.addCustomizer(new SecureRequestCustomizer(false));
              httpsConfiguration.setSendServerVersion(true);
